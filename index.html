@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今天吃什么 · 像素食堂</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="slot-machine.css">
+</head>
+<body>
+<header><div class="brand"><span class="icon" aria-hidden="true">✦</span>像素食堂 / FOOD CLUB</div><span class="edition">EST. 2026 · VOLUME 01</span></header>
+<main>
+<div class="intro"><div><div class="eyebrow">THE DAILY FOOD DILEMMA</div><h1>今天，<span>吃什么？</span></h1><p>把纠结交给转盘，把快乐留给饭点。选个玩法决定谁做主，再转出今天的菜单。</p></div><div class="badge">✦ 选择困难症救星 ✦</div></div>
+<section id="mode-home" class="mode-home"><p class="eyebrow">CHOOSE YOUR GAME</p><h2>这一餐，怎么玩？</h2><p>选一个玩法，把决定权交给一点运气。</p><div class="mode-cards"><button id="slot-choice" class="mode-card"><span class="mode-art">▣ ▣ ▣<br>┗━━━┛</span><strong>像素老虎机</strong><span>拉一次，抽出决定人的规则</span><small>无需名单 · 100 条生活规则</small></button><button id="cylinder-choice" class="mode-card"><span class="mode-art">◉<br>▰ ▰ ▰</span><strong>六孔轮盘赌</strong><span>轮流转动，选出今天的决定人</span><small>1–6 人 · 六次内揭晓</small></button></div></section><div id="play-nav" hidden><button id="back-home">返回玩法首页</button><span id="play-mode-name"></span></div><div class="layout" id="play-layout" hidden>
+<aside class="panel" id="setup-panel"><div class="panel-head"><span>01 / 组个饭局</span><span>● ● ●</span></div><div class="settings"><span class="label">今天几个人一起吃？</span><div class="count" id="counts" role="group" aria-label="参与人数"></div><span class="label">饭搭子名单</span><div class="people" id="people"></div><p class="help">点名字可以修改，每个人的中奖概率相同。</p><fieldset class="food-setting" id="menu-editor"><span class="label">菜单候选</span><div class="chips" id="chips"></div><button id="edit-food">＋ 添加餐品</button><p id="menu-help" aria-live="polite" class="help">菜单会自动保存在当前浏览器中。</p></fieldset>
+<section class="nearby" aria-labelledby="nearby-title"><h3 id="nearby-title">不知道吃什么？帮我盲选餐厅</h3><label for="nearby-radius">寻找范围<select id="nearby-radius"><option value="1000">附近 1 公里</option><option value="3000" selected>附近 3 公里</option><option value="5000">附近 5 公里</option></select></label>
+<p>点击下方按钮并授权后，位置坐标会经本地服务发送给高德，用于查找餐饮店。本应用不保存定位坐标。</p><button id="find-nearby" class="find">授权定位并查找店铺</button><button id="cancel-nearby" hidden>取消查询</button><p id="nearby-status" role="status" aria-live="polite">查到八家后自动填入菜单。地图服务待配置时，可手动填写。</p>
+<div id="nearby-preview" hidden><ul class="nearby-results" id="nearby-results" aria-label="候选店铺"></ul><button id="shuffle-nearby">换一批候选</button><p>数据来源：高德地图。距离为参考值，不代表实时营业、可配送或平台推荐。</p></div></section>
+</div></aside>
+<section class="panel game" aria-label="弹巢选人与食物转盘"><div class="steps"><div class="step active" id="step1">① 选出决定人</div><div class="step" id="step2">② 决定吃什么</div></div><div class="stage"><div class="round-label" id="round">ROUND 01 / WHO</div><h2 id="title">谁来决定这一餐？</h2><p class="stage-desc" id="desc">饭搭子就位，让命运转起来。</p><div id="slot-machine" class="slot-machine" hidden><div class="machine-top"><span>✦ ✦ ✦</span><h3>饭点幸运机</h3><small>FOOD CLUB · LUCKY SELECTOR</small></div><div class="machine-body"><div class="machine-screen"><div class="reels"><div class="reel-window"><div class="reel-label">时间范围</div><div class="reel" id="reel-0">?</div></div><div class="reel-window"><div class="reel-label">判定对象</div><div class="reel" id="reel-1">?</div></div><div class="reel-window"><div class="reel-label">判定标准</div><div class="reel" id="reel-2">?</div></div></div></div><button class="lever" id="lever" aria-label="拉动机械拉杆"><span class="lever-ball"></span><span class="lever-shaft"></span><span class="lever-base"></span></button><div class="machine-controls"><span>● READY</span><span class="coin-slot"></span><span>PULL ↓</span></div><p class="slot-note">轻触右侧拉杆，一次揭晓完整规则</p><div class="prize-tray"></div></div><div class="machine-feet"></div><p class="slot-result" id="slot-result" aria-live="polite">今天的决定人，会是谁？</p><p class="slot-backup" id="slot-backup"></p><input id="slot-winner" hidden maxlength="12" aria-label="决定人姓名（选填）" placeholder="决定人姓名（选填）"><button id="slot-next" hidden>进入食物转盘</button></div><div class="wheel-wrap cylinder-mode" id="wheel-wrap"><span class="cylinder-label" id="cylinder-label">01 / CYLINDER</span><div class="pointer" aria-hidden="true"></div><canvas id="wheel" width="800" height="800" role="img" aria-label="六孔左轮弹巢剖面"></canvas><div class="center-dot" aria-hidden="true">吃饭<br>大事</div></div><div class="turns" id="turns" aria-label="参与者抽签进度"></div><button class="action" id="spin">开始选人 →</button><div class="status" id="status" aria-live="polite">准备好了吗？开转！</div><div class="receipt" id="receipt" hidden><div class="eyebrow">TODAY'S SPECIAL</div><h3 id="meal"></h3><p id="chosen"></p><div id="shop-result"></div></div></div><div class="bottom"><span id="hint">两轮抽取 / 每个槽位等概率</span><button class="text-btn" id="reset">↺ 重新开始</button></div></section>
+</div><footer><span>LESS THINKING, MORE EATING.</span><span>像素食堂 · 好好吃饭，每一天</span></footer>
+</main>
+
+<script src="core.js"></script>
+<script src="cylinder.js"></script>
+<script src="participants.js"></script>
+<script src="menu.js"></script>
+<script src="location.js"></script>
+<script src="result.js"></script>
+<script src="effects.js"></script>
+<script src="nearby.js"></script>
+<script src="wheel.js"></script>
+<script src="slot-rules.js"></script>
+<script src="slot-machine.js"></script>
+</body>
+</html>

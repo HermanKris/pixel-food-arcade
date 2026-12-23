@@ -1,0 +1,1 @@
+function getPosition(){return new Promise((resolve,reject)=>{if(!navigator.geolocation){reject(new Error('浏览器不支持定位，请继续手动填写菜单。'));return;}navigator.geolocation.getCurrentPosition(resolve,e=>reject(new Error(({1:'定位被拒绝。可在浏览器设置中允许位置权限后重试，或手动填写菜单。',2:'暂时无法确定位置，请检查系统定位服务或换个网络重试。',3:'定位超时，请重试或手动填写菜单。'})[e.code]||'定位失败，请重试。')),{enableHighAccuracy:true,timeout:15000,maximumAge:0});});}
